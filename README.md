@@ -6,13 +6,13 @@ Site de l'Association Mémoire Gnawa. Pour l'instant : page de maintenance (« S
 
 - Next.js (App Router, TypeScript)
 - Tailwind CSS v4
-- Polices auto-hébergées via Fontsource : Playfair Display (titres), Oswald (labels), Inter (texte)
+- Polices auto-hébergées via Fontsource : Cinzel Decorative (titres, slogan), Oswald (labels), Inter (texte)
 
 ## Démarrer
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Puis ouvrir http://localhost:3000
@@ -25,5 +25,5 @@ Puis ouvrir http://localhost:3000
 
 ## À vérifier
 
-- Liens Facebook et TikTok (supposés `@memoiregnawa`)
+- Lien TikTok (supposé `@memoiregnawa`)
 - La page est en `noindex` tant que le site est en maintenance (voir `metadata` dans `src/app/layout.tsx`)
