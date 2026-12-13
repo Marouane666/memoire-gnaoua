@@ -5,6 +5,10 @@
 	"name": "memoire-gnaoua",
 	"compatibility_date": "2026-12-08",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	// Adresse publique gratuite : https://memoire-gnaoua.marouanetabaa.workers.dev
+	"workers_dev": true,
+	// Lien de prévisualisation pour chaque version déployée
+	"preview_urls": true,
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
