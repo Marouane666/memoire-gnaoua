@@ -1,13 +1,10 @@
 // Build du site.
-// - En local : `next build` seulement.
-// - Sur Cloudflare (Workers Builds définit WORKERS_CI) : on prépare aussi le bundle
-//   OpenNext, que `wrangler deploy` attend dans .open-next/.
+// - En local : `next build`.
+// - Sur Cloudflare (Workers Builds définit WORKERS_CI) : `opennextjs-cloudflare build`,
+//   qui lance lui-même `next build` en mode standalone (voir open-next.config.ts)
+//   puis prépare le bundle .open-next/ attendu par `wrangler deploy`.
 import { execSync } from "node:child_process";
 
-const run = (cmd) => execSync(cmd, { stdio: "inherit" });
+const onCloudflare = Boolean(process.env.WORKERS_CI || process.env.OPENNEXT_BUILD);
 
-run("next build");
-
-if (process.env.WORKERS_CI || process.env.OPENNEXT_BUILD) {
-  run("opennextjs-cloudflare build --skipNextBuild");
-}
+execSync(onCloudflare ? "opennextjs-cloudflare build" : "next build", { stdio: "inherit" });
